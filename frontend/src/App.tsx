@@ -1,5 +1,6 @@
 import { ExternalLink, Radio, User } from 'lucide-react';
 import { useState } from 'react';
+import { resolveDemoApiBaseUrl } from './demo/config';
 import { DemoPlayground } from './demo/DemoPlayground';
 import './demo/demo.css';
 import { NotificationBell, NotificationProvider, NotificationToaster } from './sdk';
@@ -11,6 +12,7 @@ function getInitialUserId(): string {
 
 export function App() {
   const [userId, setUserId] = useState<string>(getInitialUserId);
+  const apiBaseUrl = resolveDemoApiBaseUrl();
 
   const openSecondTab = () => {
     const url = new URL(window.location.href);
@@ -19,7 +21,7 @@ export function App() {
   };
 
   return (
-    <NotificationProvider userId={userId}>
+    <NotificationProvider userId={userId} apiBaseUrl={apiBaseUrl}>
       <div className="studio-shell">
         <header className="studio-header">
           <div className="studio-header-inner">
@@ -61,7 +63,7 @@ export function App() {
           </div>
         </header>
 
-        <DemoPlayground key={userId} activeUserId={userId} />
+        <DemoPlayground key={userId} activeUserId={userId} apiBaseUrl={apiBaseUrl} />
       </div>
 
       <NotificationToaster />

@@ -12,9 +12,11 @@ import {
   useNotifications,
   type NotificationType,
 } from '../sdk';
+import { resolvePublicApiUrl } from './config';
 
 interface DemoPlaygroundProps {
   activeUserId: string;
+  apiBaseUrl: string;
 }
 
 interface PresetScenario {
@@ -70,7 +72,7 @@ function formatClockTime(iso: string): string {
   });
 }
 
-export function DemoPlayground({ activeUserId }: DemoPlaygroundProps) {
+export function DemoPlayground({ activeUserId, apiBaseUrl }: DemoPlaygroundProps) {
   const {
     unreadCount,
     notifications,
@@ -133,7 +135,9 @@ export function DemoPlayground({ activeUserId }: DemoPlaygroundProps) {
     }
   };
 
-  const curlSnippet = `curl -X POST http://localhost:4000/notify \\
+  const publicApiUrl = resolvePublicApiUrl(apiBaseUrl);
+
+  const curlSnippet = `curl -X POST ${publicApiUrl}/notify \\
   -H "Content-Type: application/json" \\
   -H "X-API-Key: ${apiKey || '<API_KEY>'}" \\
   -d '${JSON.stringify({ userId: targetUserId, title, message, type })}'`;
@@ -145,7 +149,7 @@ export function AppHeader() {
     <header>
       <NotificationWidget
         userId="${activeUserId}"
-        apiBaseUrl="http://localhost:4000"
+        apiBaseUrl="${publicApiUrl}"
       />
     </header>
   );
