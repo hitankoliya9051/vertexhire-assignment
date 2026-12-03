@@ -1,4 +1,4 @@
-# PulseWire — Real-Time Notification System
+# PulseWire - Real-Time Notification System
 
 A production-grade, embeddable real-time notification service built with **Node.js, TypeScript (strict mode), PostgreSQL, Server-Sent Events (SSE), React 19, and Docker Compose**.
 
@@ -42,7 +42,7 @@ flowchart LR
 
 ### Why SSE Instead of WebSockets?
 
-| Dimension | Server-Sent Events (SSE) — **Chosen** | WebSockets |
+| **Dimension** | Server-Sent Events (SSE) - **Chosen** | WebSockets |
 | :--- | :--- | :--- |
 | **Directionality** | Server → Client push (matches notification delivery); mutations use standard REST (`POST`/`PATCH`). | Full-duplex bidirectional (unnecessary overhead when client only acknowledges/reads via REST). |
 | **Protocol & Proxies** | Plain HTTP/1.1 & HTTP/2; passes through corporate proxies, CDNs, and load balancers without `Upgrade` issues. | Requires `101 Switching Protocols` upgrade; more fragile behind strict L7 proxies. |

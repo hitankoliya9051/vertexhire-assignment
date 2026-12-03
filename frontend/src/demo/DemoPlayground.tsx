@@ -123,7 +123,7 @@ export function DemoPlayground({ activeUserId }: DemoPlaygroundProps) {
       if (err instanceof NotificationApiError) {
         setFeedback({
           kind: 'err',
-          text: `${err.status} ${err.code ?? 'ERROR'} — ${err.message}`,
+          text: `${err.status} ${err.code ?? 'ERROR'} - ${err.message}`,
         });
       } else {
         setFeedback({ kind: 'err', text: 'Failed to reach notification service.' });
