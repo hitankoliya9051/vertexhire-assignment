@@ -59,39 +59,3 @@ export type SSEEventName =
   | 'notification:read_all'
   | 'notification:deleted'
   | 'notification:cleared';
-
-export interface SSEConnectedPayload {
-  userId: string;
-  connectionId: string;
-  connectedAt: string;
-}
-
-export interface SSENotificationUpdatedPayload {
-  notification: Notification;
-  unreadCount: number;
-}
-
-export interface SSENotificationReadPayload {
-  id: string;
-  userId: string;
-  readAt: string;
-  unreadCount: number;
-}
-
-export interface SSENotificationReadAllPayload {
-  userId: string;
-  updatedCount: number;
-  unreadCount: number;
-}
-
-export interface SSENotificationDeletedPayload {
-  id: string;
-  userId: string;
-  unreadCount: number;
-}
-
-export interface SSENotificationClearedPayload {
-  userId: string;
-  deletedCount: number;
-  unreadCount: number;
-}

@@ -13,12 +13,6 @@ export class AppError extends Error {
   }
 }
 
-export class ValidationError extends AppError {
-  constructor(message: string, details?: unknown) {
-    super(400, 'VALIDATION_ERROR', message, details);
-  }
-}
-
 export class UnauthorizedError extends AppError {
   constructor(message = 'Missing API key') {
     super(401, 'UNAUTHORIZED', message);
